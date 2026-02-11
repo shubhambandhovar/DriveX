@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
 import { Car, Plus, IndianRupee, CalendarDays, TrendingUp, Check, X, Clock, CheckCircle, XCircle, Trash2 } from 'lucide-react';
 import api from '@/lib/api';
 import { toast } from 'sonner';
