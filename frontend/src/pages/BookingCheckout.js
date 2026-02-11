@@ -170,7 +170,7 @@ export default function BookingCheckout() {
             data-testid="confirm-payment-btn"
           >
             <CreditCard className="w-5 h-5 mr-2" />
-            {loading ? 'Processing...' : `Pay ${'\u20B9'}${(total + deposit).toLocaleString('en-IN')}`}
+            {loading ? 'Processing...' : `Pay ${'\u20B9'}${grandTotal.toLocaleString('en-IN')}`}
           </Button>
 
           <p className="text-xs text-center text-muted-foreground">
