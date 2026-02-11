@@ -274,6 +274,9 @@ async def create_booking(data: BookingCreate, user=Depends(get_current_user)):
     days = max((end - start).days, 1)
     total = days * vehicle['price_per_day']
     commission = total * 0.08
+    deposit_required = vehicle.get('deposit_required', True)
+    deposit = vehicle.get('deposit_amount', 0) if deposit_required else 0
+    booking_amt = vehicle.get('booking_amount', 0)
     booking_id = str(uuid.uuid4())
     booking = {
         'id': booking_id, 'vehicle_id': data.vehicle_id,
@@ -283,7 +286,10 @@ async def create_booking(data: BookingCreate, user=Depends(get_current_user)):
         'start_date': data.start_date, 'end_date': data.end_date,
         'booking_type': data.booking_type, 'days': days,
         'price_per_day': vehicle['price_per_day'],
-        'total_amount': total, 'deposit_amount': vehicle['deposit_amount'],
+        'total_amount': total,
+        'deposit_required': deposit_required,
+        'deposit_amount': deposit,
+        'booking_amount': booking_amt,
         'commission': commission, 'owner_payout': total - commission,
         'status': 'pending', 'payment_status': 'pending',
         'cancellation_reason': None,
