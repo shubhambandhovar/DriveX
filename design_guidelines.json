@@ -1,0 +1,163 @@
+{
+  "brand_identity": {
+    "name": "DriveX",
+    "mission": "Democratizing luxury and utility mobility for India.",
+    "emotional_archetype": "The Performance Pro",
+    "tone": "Premium, Tech-Forward, Reliable, Energetic",
+    "theme_mode": "dark"
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Outfit, sans-serif",
+      "weights": ["400", "600", "700"],
+      "letter_spacing": "-0.02em",
+      "usage": "Use for all section titles, hero text, and card headings. Maintain tight tracking."
+    },
+    "body": {
+      "font_family": "DM Sans, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "Use for descriptions, pricing, and UI elements. legible and clean."
+    }
+  },
+  "colors": {
+    "base": {
+      "background": "#09090b",
+      "foreground": "#f8fafc",
+      "card": "#18181b",
+      "card_foreground": "#f8fafc",
+      "border": "#27272a"
+    },
+    "brand": {
+      "primary": "#7c3aed",
+      "primary_foreground": "#ffffff",
+      "secondary": "#1e1b4b",
+      "secondary_foreground": "#e0e7ff"
+    },
+    "accent": {
+      "default": "#f97316",
+      "foreground": "#ffffff",
+      "success": "#10b981",
+      "warning": "#f59e0b",
+      "error": "#ef4444"
+    },
+    "gradients": {
+      "hero_glow": "radial-gradient(circle at center, rgba(124, 58, 237, 0.15) 0%, rgba(9, 9, 11, 0) 70%)",
+      "card_shimmer": "linear-gradient(45deg, transparent 25%, rgba(255,255,255,0.05) 50%, transparent 75%)"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": {
+      "heavy": "bg-black/60 backdrop-blur-xl border border-white/10 shadow-2xl",
+      "light": "bg-white/5 backdrop-blur-md border border-white/5"
+    },
+    "borders": {
+      "subtle": "1px solid rgba(255, 255, 255, 0.08)",
+      "active": "1px solid #7c3aed"
+    },
+    "shadows": {
+      "glow": "0 0 20px -5px rgba(124, 58, 237, 0.3)",
+      "card": "0 8px 30px rgba(0,0,0,0.5)"
+    },
+    "textures": {
+      "noise": "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiMwOTA5MGIiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIi8+PC9zdmc+')",
+      "grid": "linear-gradient(to right, #27272a 1px, transparent 1px), linear-gradient(to bottom, #27272a 1px, transparent 1px)"
+    }
+  },
+  "layout_strategies": {
+    "containers": {
+      "mobile": "px-4 py-6",
+      "desktop": "max-w-7xl mx-auto px-8 py-12"
+    },
+    "grid_systems": {
+      "bento": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+      "listing": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8",
+      "detail": "grid grid-cols-1 lg:grid-cols-12 gap-12"
+    },
+    "spacing": {
+      "section_gap": "gap-24",
+      "component_gap": "gap-6",
+      "internal_padding": "p-6 md:p-8"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-white hover:bg-primary/90 rounded-full px-8 py-6 font-semibold shadow-glow transition-all hover:scale-105 active:scale-95",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-full px-6 py-6 font-medium border border-primary/20",
+      "outline": "border border-input bg-transparent hover:bg-accent hover:text-accent-foreground rounded-full px-6 py-6"
+    },
+    "cards": {
+      "vehicle_card": "group relative overflow-hidden rounded-2xl border border-white/10 bg-card hover:border-primary/50 transition-all duration-300",
+      "feature_card": "p-8 rounded-2xl bg-white/5 border border-white/5 backdrop-blur-sm hover:bg-white/10 transition-colors"
+    },
+    "inputs": {
+      "search_bar": "h-14 bg-black/50 backdrop-blur-md border border-white/10 rounded-full px-6 text-lg focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground",
+      "form_field": "h-12 bg-secondary/50 border-transparent focus:border-primary rounded-lg"
+    }
+  },
+  "motion": {
+    "hover_effects": "transition-all duration-300 ease-out",
+    "page_transition": {
+      "initial": { "opacity": 0, "y": 20 },
+      "animate": { "opacity": 1, "y": 0 },
+      "exit": { "opacity": 0, "y": -20 },
+      "transition": { "duration": 0.4 }
+    },
+    "stagger_children": 0.1
+  },
+  "image_assets": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1615049977061-3297aa104b1e?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Night city drive",
+      "description": "Dark aesthetic luxury car driving at night"
+    },
+    "featured_vehicles": [
+      {
+        "url": "https://images.unsplash.com/photo-1763016940383-3be9417637a4?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Mercedes G-Wagon",
+        "category": "SUV"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1607332623489-e8ddd788072d?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Mercedes Sedan",
+        "category": "Sedan"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1737636255623-42843f3ea30b?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Electric Scooter",
+        "category": "Bike"
+      }
+    ],
+    "trust_social": {
+      "url": "https://images.unsplash.com/photo-1755156137615-f584a2928ae5?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Friends on road trip"
+    },
+    "handover": {
+      "url": "https://images.unsplash.com/photo-1533558701576-23c65e0272fb?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Handing over keys"
+    }
+  },
+  "libraries": {
+    "icons": "lucide-react",
+    "charts": "recharts (via shadcn/ui)",
+    "maps": "react-map-gl (optional) or static map images for MVP",
+    "date_picker": "react-day-picker (via shadcn/ui)",
+    "animations": "framer-motion"
+  },
+  "instructions_to_main_agent": [
+    "Install 'framer-motion' and 'lucide-react' immediately.",
+    "Use the provided hex codes for Tailwind configuration. Extend the theme, do not overwrite default if not necessary.",
+    "Implement the 'Glassmorphism' effect on the Navbar and Search overlay.",
+    "Use 'Outfit' font for all headings. Import it from Google Fonts.",
+    "Ensure all prices are displayed in Indian Rupees (₹).",
+    "For the 'Booking Flow', use a step-by-step wizard layout with clear progress indicators.",
+    "Use the 'grid_systems.bento' for the Vehicle Category section on the homepage.",
+    "Apply 'data-testid' to all interactive elements (buttons, inputs, cards)."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for text unless it is a very large hero heading.",
+    "Avoid pure black (#000000). Use the provided #09090b or #121212.",
+    "Buttons should have substantial padding. Don't make them thin.",
+    "Always add a 'hover' state to interactive elements that lifts them or brightens the border.",
+    "Use 'sonner' for all toast notifications."
+  ]
+}
