@@ -89,7 +89,9 @@ class VehicleCreate(BaseModel):
     transmission: str
     seats: int
     price_per_day: float
-    deposit_amount: float
+    deposit_amount: float = 0
+    deposit_required: bool = True
+    booking_amount: float = 0
     location: str
     city: str
     images: List[str] = []
