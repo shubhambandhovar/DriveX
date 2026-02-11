@@ -54,9 +54,17 @@ export default function VehicleCard({ vehicle }) {
             </span>
             <span className="text-sm text-muted-foreground">/day</span>
           </div>
-          {vehicle.total_trips > 0 && (
-            <span className="text-xs text-muted-foreground">{vehicle.total_trips} trips</span>
-          )}
+          <div className="flex items-center gap-2">
+            {vehicle.deposit_required === false && (
+              <Badge variant="outline" className="text-green-500 border-green-500/30 text-[10px] px-1.5 py-0">No Deposit</Badge>
+            )}
+            {vehicle.booking_amount > 0 && (
+              <span className="text-[10px] text-muted-foreground">Book @ {'\u20B9'}{vehicle.booking_amount}</span>
+            )}
+            {vehicle.total_trips > 0 && !vehicle.booking_amount && (
+              <span className="text-xs text-muted-foreground">{vehicle.total_trips} trips</span>
+            )}
+          </div>
         </div>
       </div>
     </Link>
