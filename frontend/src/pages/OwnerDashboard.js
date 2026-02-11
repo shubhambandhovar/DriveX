@@ -61,6 +61,8 @@ export default function OwnerDashboard() {
         seats: parseInt(vehicleForm.seats),
         price_per_day: parseFloat(vehicleForm.price_per_day),
         deposit_amount: parseFloat(vehicleForm.deposit_amount) || 0,
+        deposit_required: vehicleForm.deposit_required,
+        booking_amount: parseFloat(vehicleForm.booking_amount) || 0,
         images: vehicleForm.images.filter(Boolean),
         features: vehicleForm.features.filter(Boolean),
       };
