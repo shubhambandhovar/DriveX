@@ -27,7 +27,8 @@ const statusColors = {
 const emptyVehicle = {
   title: '', description: '', type: 'car', brand: '', model: '', year: 2024,
   fuel_type: 'petrol', transmission: 'manual', seats: 5,
-  price_per_day: '', deposit_amount: '', location: '', city: 'Bangalore',
+  price_per_day: '', deposit_amount: '', deposit_required: true, booking_amount: '',
+  location: '', city: 'Bangalore',
   images: [''], features: [''],
 };
 
