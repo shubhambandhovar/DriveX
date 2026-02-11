@@ -208,8 +208,17 @@ export default function OwnerDashboard() {
               <div><Label className="text-sm">Seats</Label><Input type="number" className="mt-1.5 h-11 bg-secondary/50 border-transparent" value={vehicleForm.seats} onChange={e => updateForm('seats', e.target.value)} data-testid="vehicle-seats-input" /></div>
               <div><Label className="text-sm">Price per Day (₹) *</Label><Input type="number" className="mt-1.5 h-11 bg-secondary/50 border-transparent" placeholder="e.g. 2500" value={vehicleForm.price_per_day} onChange={e => updateForm('price_per_day', e.target.value)} data-testid="vehicle-price-input" /></div>
               <div><Label className="text-sm">Security Deposit (₹)</Label><Input type="number" className="mt-1.5 h-11 bg-secondary/50 border-transparent" placeholder="e.g. 5000" value={vehicleForm.deposit_amount} onChange={e => updateForm('deposit_amount', e.target.value)} data-testid="vehicle-deposit-input" /></div>
+              <div><Label className="text-sm">Booking Amount (₹) - Advance to confirm</Label><Input type="number" className="mt-1.5 h-11 bg-secondary/50 border-transparent" placeholder="e.g. 500" value={vehicleForm.booking_amount} onChange={e => updateForm('booking_amount', e.target.value)} data-testid="vehicle-booking-amount-input" /></div>
               <div><Label className="text-sm">Location</Label><Input className="mt-1.5 h-11 bg-secondary/50 border-transparent" placeholder="e.g. Koramangala" value={vehicleForm.location} onChange={e => updateForm('location', e.target.value)} data-testid="vehicle-location-input" /></div>
               <div><Label className="text-sm">City</Label><Input className="mt-1.5 h-11 bg-secondary/50 border-transparent" value={vehicleForm.city} onChange={e => updateForm('city', e.target.value)} data-testid="vehicle-city-input" /></div>
+            </div>
+            {/* Deposit Required Toggle */}
+            <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-xl">
+              <div>
+                <Label className="text-sm font-medium">Security Deposit Required?</Label>
+                <p className="text-xs text-muted-foreground mt-0.5">Toggle off to let users book without a security deposit</p>
+              </div>
+              <Switch checked={vehicleForm.deposit_required} onCheckedChange={v => updateForm('deposit_required', v)} data-testid="vehicle-deposit-required-switch" />
             </div>
             <div>
               <Label className="text-sm">Description</Label>
