@@ -42,7 +42,9 @@ export default function VehicleDetail() {
 
   const days = startDate && endDate ? Math.max(differenceInDays(endDate, startDate), 1) : 0;
   const total = days * vehicle.price_per_day;
-  const deposit = vehicle.deposit_amount;
+  const depositRequired = vehicle.deposit_required !== false;
+  const deposit = depositRequired ? (vehicle.deposit_amount || 0) : 0;
+  const bookingAmount = vehicle.booking_amount || 0;
 
   const handleBook = () => {
     if (!user) { navigate('/login'); return; }
@@ -50,7 +52,7 @@ export default function VehicleDetail() {
     navigate(`/booking/${vehicle.id}`, {
       state: {
         vehicle, startDate: startDate.toISOString(), endDate: endDate.toISOString(),
-        bookingType, days, total, deposit,
+        bookingType, days, total, deposit, depositRequired, bookingAmount,
       }
     });
   };
