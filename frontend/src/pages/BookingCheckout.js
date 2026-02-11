@@ -25,7 +25,10 @@ export default function BookingCheckout() {
     );
   }
 
-  const { vehicle, startDate, endDate, bookingType, days, total, deposit } = state;
+  const { vehicle, startDate, endDate, bookingType, days, total, deposit, depositRequired, bookingAmount } = state;
+  const effectiveDeposit = depositRequired !== false ? (deposit || 0) : 0;
+  const effectiveBookingAmount = bookingAmount || 0;
+  const grandTotal = total + effectiveDeposit + effectiveBookingAmount;
 
   const handlePayment = async () => {
     setLoading(true);
@@ -40,7 +43,7 @@ export default function BookingCheckout() {
 
       await api.post('/payments/initiate', {
         booking_id: booking.id,
-        amount: total + deposit,
+        amount: grandTotal,
         type: 'booking',
       });
 
