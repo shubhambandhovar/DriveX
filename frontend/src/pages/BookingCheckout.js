@@ -70,7 +70,7 @@ export default function BookingCheckout() {
           <div className="flex justify-between"><span className="text-muted-foreground">Dates</span><span>{format(new Date(startDate), 'MMM dd')} - {format(new Date(endDate), 'MMM dd, yyyy')}</span></div>
           <div className="flex justify-between"><span className="text-muted-foreground">Type</span><span className="capitalize">{bookingType.replace('_', ' ')}</span></div>
           <Separator />
-          <div className="flex justify-between font-semibold"><span>Total Paid</span><span className="text-primary">{'\u20B9'}{(total + deposit).toLocaleString('en-IN')}</span></div>
+          <div className="flex justify-between font-semibold"><span>Total Paid</span><span className="text-primary">{'\u20B9'}{grandTotal.toLocaleString('en-IN')}</span></div>
         </div>
         <div className="flex gap-4 mt-8 justify-center">
           <Button variant="outline" className="rounded-full" onClick={() => navigate('/dashboard')} data-testid="go-to-dashboard-btn">View My Bookings</Button>
