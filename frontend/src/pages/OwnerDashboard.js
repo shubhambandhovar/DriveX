@@ -162,7 +162,17 @@ export default function OwnerDashboard() {
                       <h3 className="font-heading font-semibold">{v.title}</h3>
                       <Badge className={`${statusColors[v.approval_status]} capitalize text-xs`}>{v.approval_status}</Badge>
                     </div>
-                    <p className="text-sm text-muted-foreground mt-1">{v.city} - {'\u20B9'}{v.price_per_day}/day</p>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      {v.city} - {'\u20B9'}{v.price_per_day}/day
+                      {v.booking_amount > 0 && <span className="ml-2 text-primary">| Booking: {'\u20B9'}{v.booking_amount}</span>}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {v.deposit_required === false ? (
+                        <Badge variant="outline" className="text-green-500 border-green-500/30 text-xs">No Deposit</Badge>
+                      ) : (
+                        <Badge variant="outline" className="text-amber-500 border-amber-500/30 text-xs">Deposit: {'\u20B9'}{v.deposit_amount}</Badge>
+                      )}
+                    </div>
                     <div className="flex gap-2 mt-3">
                       <Button variant="outline" size="sm" className="rounded-full text-destructive" onClick={() => handleDeleteVehicle(v.id)} data-testid={`delete-vehicle-${v.id}`}>
                         <Trash2 className="w-3.5 h-3.5 mr-1" /> Delete
