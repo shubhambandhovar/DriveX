@@ -134,18 +134,31 @@ export default function BookingCheckout() {
                 <span className="text-muted-foreground">{'\u20B9'}{vehicle.price_per_day?.toLocaleString('en-IN')} x {days} days</span>
                 <span>{'\u20B9'}{total.toLocaleString('en-IN')}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Security Deposit</span>
-                <span>{'\u20B9'}{deposit.toLocaleString('en-IN')}</span>
-              </div>
+              {depositRequired !== false ? (
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Security Deposit (refundable)</span>
+                  <span>{'\u20B9'}{effectiveDeposit.toLocaleString('en-IN')}</span>
+                </div>
+              ) : (
+                <div className="flex justify-between items-center">
+                  <span className="text-muted-foreground">Security Deposit</span>
+                  <span className="text-xs text-green-500 font-medium">Not Required</span>
+                </div>
+              )}
+              {effectiveBookingAmount > 0 && (
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Booking Amount (advance)</span>
+                  <span>{'\u20B9'}{effectiveBookingAmount.toLocaleString('en-IN')}</span>
+                </div>
+              )}
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Platform Fee (8%)</span>
                 <span>{'\u20B9'}{(total * 0.08).toLocaleString('en-IN')}</span>
               </div>
               <Separator />
               <div className="flex justify-between text-lg font-bold">
-                <span>Total</span>
-                <span className="text-primary">{'\u20B9'}{(total + deposit).toLocaleString('en-IN')}</span>
+                <span>Total Payable</span>
+                <span className="text-primary">{'\u20B9'}{grandTotal.toLocaleString('en-IN')}</span>
               </div>
             </div>
           </div>
