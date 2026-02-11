@@ -214,14 +214,27 @@ export default function VehicleDetail() {
                   <span className="text-muted-foreground">{'\u20B9'}{vehicle.price_per_day?.toLocaleString('en-IN')} x {days} days</span>
                   <span>{'\u20B9'}{total.toLocaleString('en-IN')}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Security Deposit (refundable)</span>
-                  <span>{'\u20B9'}{deposit.toLocaleString('en-IN')}</span>
-                </div>
+                {depositRequired ? (
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Security Deposit (refundable)</span>
+                    <span>{'\u20B9'}{deposit.toLocaleString('en-IN')}</span>
+                  </div>
+                ) : (
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Security Deposit</span>
+                    <Badge variant="outline" className="text-green-500 border-green-500/30 text-xs">Not Required</Badge>
+                  </div>
+                )}
+                {bookingAmount > 0 && (
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Booking Amount (advance)</span>
+                    <span>{'\u20B9'}{bookingAmount.toLocaleString('en-IN')}</span>
+                  </div>
+                )}
                 <Separator />
                 <div className="flex justify-between font-semibold text-base">
-                  <span>Total</span>
-                  <span className="text-primary">{'\u20B9'}{(total + deposit).toLocaleString('en-IN')}</span>
+                  <span>Total Payable</span>
+                  <span className="text-primary">{'\u20B9'}{(total + deposit + bookingAmount).toLocaleString('en-IN')}</span>
                 </div>
               </div>
             )}
